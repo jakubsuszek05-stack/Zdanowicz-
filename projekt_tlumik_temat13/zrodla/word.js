@@ -1,7 +1,7 @@
 const fs=require('fs');
 const d=require('docx');
 const {Document,Packer,Paragraph,TextRun,ImageRun,Table,TableRow,TableCell,WidthType,AlignmentType,HeadingLevel,
- BorderStyle,ShadingType,TabStopType,PageBreak,Footer,PageNumber,TableOfContents,LevelFormat,VerticalAlign,
+ BorderStyle,ShadingType,TabStopType,PageBreak,Footer,PageNumber,TableOfContents,LevelFormat,PageOrientation,VerticalAlign,
  Math:OMath,MathRun,MathFraction,MathRadical,MathSubScript,MathSuperScript,MathRoundBrackets,MathSquareBrackets,MathCurlyBrackets}=d;
 const R=JSON.parse(fs.readFileSync('out/wyniki.json'));
 const FONT="Times New Roman";
@@ -119,7 +119,7 @@ body.push(new Paragraph({children:[new PageBreak()]}));
 body.push(H1("7. Projekt tłumika akustycznego (zadanie 4)"));
 body.push(H2("7.1. Założenia konstrukcyjne"));
 body.push(P("Zgodnie z danymi zaprojektowano tłumik refleksyjny dwukomorowy, w którym dwie komory rozprężne o jednakowej długości l_{c} i jednakowym przekroju F_{2} połączone są kanałem zewnętrznym (rurą) o długości l_{r} i przekroju równym przekrojowi rury wlotowej F_{1}. Rozwiązanie takie odpowiada typowemu układowi wydechowemu samochodu z tłumikiem środkowym i końcowym. Przyjęto następujące założenia:"));
-["tłumik wykonany ze stali nierdzewnej ferrytycznej 1.4512 (odpornej na korozję w środowisku spalin i wysoką temperaturę), rury o grubości ścianki 1,5 mm, płaszcz i dna komór z blachy o grubości 2 mm;",
+["tłumik wykonany ze stali nierdzewnej ferrytycznej 1.4512 (odpornej na korozję w środowisku spalin i wysoką temperaturę), wszystkie elementy (rury, płaszcze i dna komór) o grubości ścianki 1,5 mm, łączone spawaniem metodą TIG;",
  "temperatura spalin w tłumiku t = 470 °C (c = 547,5 m/s);",
  "skok tłoka nie został podany – przyjęto S ≈ 1,1·D = 79 mm (typowy stosunek S/D dla silników samochodowych) oraz sprawność napełniania η_{v} = 0,9;",
  "tłumik powinien zapewniać tłumienie w całym zakresie częstotliwości podstawowej 33,3–212,5 Hz, a jego częstotliwość odcięcia powinna leżeć poniżej częstotliwości biegu jałowego;",
@@ -131,7 +131,7 @@ body.push(P("Objętościowy strumień spalin przy n_{max} (z uwzględnieniem roz
 body.push(EQ([r("Q="),sub("V","ss"),r("∙"),fr([sub("n","max")],"60∙τ"),r("∙"),sub("η","v"),r("∙"),fr([r("t+273")],[sub("T","0")]),r("=1,60∙"),sup("10","−3"),r("∙"),fr("5100","120"),r("∙0,9∙"),fr("743","293"),r("≈"+f(R.Q,3)+" "),sup("m","3"),r("/s")],"15"));
 body.push(P(`Przyjęto rurę o średnicy wewnętrznej **d_{1} = 55 mm** (Ø58×1,5 mm), F_{1} = π·0,055²/4 = ${f(R.F1*1e4,2)}·10^{−3} m² ... `.replace(" ... ","").replace(`${f(R.F1*1e4,2)}·10^{−3}`,`${f(R.F1*1e3,3)}·10^{−3}`)+` Prędkość spalin w rurze przy maksymalnej prędkości obrotowej wynosi v_{1} = Q/F_{1} ≈ **${f(R.v1,1)} m/s**, co mieści się w zakresie zalecanym dla układów wylotowych samochodów (do ok. 70–80 m/s) i nie powoduje nadmiernych oporów przepływu.`));
 body.push(H2("7.3. Dobór współczynnika geometrycznego m"));
-body.push(P("Z analizy wykresu L_{TL} = f(kl_{c}) (rys. 1d instrukcji) wynika, że maksymalne tłumienie pojedynczej komory rośnie ze wzrostem m (dla m = 25 ok. 22 dB, dla m = 100 ok. 34 dB). Zwiększanie m jest jednak ograniczone wymiarami przestrzeni pod podwoziem. Przyjęto średnicę wewnętrzną komór **D_{2} = 275 mm** (Ø279×2 mm), stąd:"));
+body.push(P("Z analizy wykresu L_{TL} = f(kl_{c}) (rys. 1d instrukcji) wynika, że maksymalne tłumienie pojedynczej komory rośnie ze wzrostem m (dla m = 25 ok. 22 dB, dla m = 100 ok. 34 dB). Zwiększanie m jest jednak ograniczone wymiarami przestrzeni pod podwoziem. Przyjęto średnicę wewnętrzną komór **D_{2} = 275 mm** (płaszcz Ø278×1,5 mm), stąd:"));
 body.push(EQ([r("m="),fr([sub("F","2")],[sub("F","1")]),r("="),sup([rb([fr([sub("D","2")],[sub("d","1")])])],"2"),r("="),sup([rb([fr("275","55")])],"2"),r("=25")],"4"));
 body.push(P(`Prędkość spalin w komorze wynosi v_{2} = v_{1}/m ≈ ${f(R.v2,1)} m/s – jest mała, więc szumy przepływowe w komorach są pomijalne.`));
 body.push(H2("7.4. Dobór długości komory l_{c} i kanału łączącego l_{r}"));
@@ -172,20 +172,23 @@ body.push(TCAP("Parametry zaprojektowanego tłumika"));
 body.push(TBL(["Parametr","Wartość"],[
  ["Typ","refleksyjny, 2-komorowy, komory połączone kanałem zewnętrznym"],
  ["Średnica wewnętrzna rury wlotowej / kanału d_{1}","55 mm (rura Ø58×1,5)"],
- ["Średnica wewnętrzna komory D_{2}","275 mm (płaszcz Ø279×2)"],
+ ["Średnica wewnętrzna komory D_{2}","275 mm (płaszcz Ø278×1,5)"],
  ["Współczynnik geometryczny m = F_{2}/F_{1}","25"],
  ["Długość komory l_{c} (każdej z dwóch)","700 mm"],
  ["Długość kanału łączącego l_{r}","600 mm"],
  ["Całkowita długość tłumika","2000 mm"],
  ["Częstotliwość odcięcia f_{odc}",f(R.fc,1)+" Hz"],
  ["Prędkość spalin w rurze / w komorze (n_{max})",`${f(R.v1,1)} m/s / ${f(R.v2,1)} m/s`],
- ["Materiał","stal nierdzewna 1.4512"]],[4800,4272],{leftCols:[0,1]}));
+ ["Materiał","stal nierdzewna X2CrTi12 (1.4512), ścianki 1,5 mm"],["Masa tłumika","ok. 18,6 kg"]],[4800,4272],{leftCols:[0,1]}));
 // 8
 body.push(H1("8. Rysunek i model 3D tłumika (zadanie 5)"));
-body.push(P("Na Rys. 5 przedstawiono rysunek złożeniowy tłumika w przekroju osiowym, a na Rys. 6 i 7 – model bryłowy 3D (widok ogólny oraz widok z wycięciem ćwiartki, pokazujący wnętrze komór i połączenie z kanałem). Model 3D zapisano w pliku „tlumik_temat13.stl”, który można otworzyć w dowolnym programie CAD lub przeglądarce modeli 3D."));
-body.push(...FIG("rys_rysunek_2D.png","Rysunek złożeniowy tłumika – przekrój osiowy (wymiary w mm)",600));
-body.push(...FIG("rys_model3D.png","Model 3D tłumika – widok ogólny",600));
-body.push(...FIG("rys_model3D_przekroj.png","Model 3D tłumika – widok z wycięciem ćwiartki",600));
+body.push(P("Rysunek wykonawczy tłumika przedstawiono na Rys. 5 (arkusz A3, skala 1:10, rzutowanie metodą europejską). Tłumik pokazano w przekroju osiowym A–A; ze względu na małą grubość ścianek (1,5 mm) przekroje ścianek w skali 1:10 zaczerniono, a szczegół B połączenia rury z dnem komory przedstawiono w powiększeniu 5:1 z kreskowaniem przekroju. Na arkuszu podano wymiary gabarytowe i średnice, wymagania techniczne oraz tabelkę rysunkową. Rysunek w pełnym formacie dołączono również jako osobny plik PDF („Rysunek_tlumik_A3.pdf”)."));
+body.push(P("Model bryłowy 3D (Rys. 6 i 7) zbudowano jako bryłę obrotową: zewnętrzny obrys tłumika (rury Ø58, komory Ø278) obrócono wokół osi, a następnie wydrążono operacją skorupy o grubości 1,5 mm z otwartymi końcami rury wlotowej i wylotowej. Model zapisano w pliku „tlumik_temat13.stl”."));
+body.push({SECTION:"landscape"});
+body.push(...FIG("rys_rysunek_A3.png","Rysunek wykonawczy tłumika (arkusz A3, skala 1:10)",820));
+body.push({SECTION:"portrait"});
+body.push(...FIG("cad_iso.png","Model 3D tłumika – widok izometryczny",600));
+body.push(...FIG("cad_iso_przekroj.png","Model 3D tłumika – widok z wycięciem ćwiartki",600));
 // 9
 body.push(H1("9. Charakterystyka tłumienia w funkcji częstotliwości (zadanie 6)"));
 body.push(P(`Charakterystykę tłumienia przenoszenia zaprojektowanego tłumika w zakresie 20–2000 Hz przedstawiono na Rys. 8 (oś częstotliwości w skali logarytmicznej). Poniżej częstotliwości odcięcia (${f(R.fc,1)} Hz) tłumienie jest bliskie zeru. W zakresie częstotliwości podstawowej 33,3–212,5 Hz (zaznaczonym na wykresie) tłumienie wynosi od ok. 12 dB (bieg jałowy) do ok. 48 dB, średnio **${f(R.ltl_band_mean,1)} dB**. Przy wyższych częstotliwościach charakterystyka ma charakter okresowy – wąskie pasma przepustowe występują m.in. przy ok. 226, 391, 465, 680 i 783 Hz (np. dla k·l_{c} = jπ, tj. f = j·c/(2l_{c}) ≈ j·391 Hz). Średnie tłumienie w całym zakresie 20–2000 Hz wynosi ok. ${f(R.ltl_all_mean,0)} dB.`));
@@ -247,7 +250,11 @@ const doc=new Document({
    {id:"Heading1",name:"Heading 1",basedOn:"Normal",next:"Normal",quickFormat:true,run:{font:FONT,size:30,bold:true,color:"1F3864"},paragraph:{spacing:{before:360,after:160},keepNext:true,keepLines:true,outlineLevel:0}},
    {id:"Heading2",name:"Heading 2",basedOn:"Normal",next:"Normal",quickFormat:true,run:{font:FONT,size:26,bold:true,color:"1F3864"},paragraph:{spacing:{before:240,after:120},keepNext:true,keepLines:true,outlineLevel:1}}]},
  numbering:{config:[{reference:"bul",levels:[{level:0,format:LevelFormat.BULLET,text:"–",alignment:AlignmentType.LEFT,style:{paragraph:{indent:{left:567,hanging:283}}}}]},mkNum("num"),mkNum("num2"),mkNum("lit")]},
- sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1417,bottom:1417,left:1417,right:1417}},titlePage:true},
-  footers:{default:new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({children:[PageNumber.CURRENT],size:20})]})]}),first:new Footer({children:[]})},
-  children:[...title,...body]}]});
+ sections:(()=>{
+   const parts=[[]]; const ori=["portrait"];
+   for(const el of [...title,...body]){ if(el&&el.SECTION){parts.push([]);ori.push(el.SECTION);} else parts[parts.length-1].push(el); }
+   const foot=new Footer({children:[new Paragraph({alignment:AlignmentType.CENTER,children:[new TextRun({children:[PageNumber.CURRENT],size:20})]})]});
+   return parts.map((ch,i)=>({properties:{page:{size:{width:11906,height:16838,orientation:ori[i]=="landscape"?PageOrientation.LANDSCAPE:PageOrientation.PORTRAIT},margin:{top:1134,bottom:1134,left:1417,right:1417}},titlePage:i==0},
+     footers:i==0?{default:foot,first:new Footer({children:[]})}:{default:foot},children:ch}));
+ })()});
 Packer.toBuffer(doc).then(b=>{fs.writeFileSync("out/Projekt_tlumik_Temat13.docx",b);console.log("ok")});

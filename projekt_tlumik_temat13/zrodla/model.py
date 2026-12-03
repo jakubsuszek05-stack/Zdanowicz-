@@ -6,7 +6,7 @@ from matplotlib.colors import LightSource
 plt.rcParams.update({"font.family":"Carlito","savefig.dpi":220})
 O="out/"
 # wymiary [mm]
-d1=55; g=1.5; D2=275; G=2.0; lc=700; lr=600; stub=150
+d1=55; g=1.5; D2=275; G=1.5; lc=700; lr=600; stub=150
 r1i=d1/2; r1o=r1i+g; r2i=D2/2; r2o=r2i+G
 x0=0
 segs=[("pipe",-stub,0),("ch",0,lc),("pipe",lc,lc+lr),("ch",lc+lr,2*lc+lr),("pipe",2*lc+lr,2*lc+lr+stub)]
