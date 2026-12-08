@@ -129,7 +129,7 @@ const title = [
   C('Proces technologiczny weryfikacji i wymiany przednich klocków hamulcowych wraz z kontrolą jakości naprawy w pojeździe Toyota Corolla IX (E12) 1.6 VVT-i', { size: 30, after: 2400 }),
   P(`Wykonał: ${AUTOR}`, { size: 24, align: AlignmentType.RIGHT, after: 80 }),
   P('Nr albumu: 340047', { size: 24, align: AlignmentType.RIGHT, after: 80 }),
-  P('Prowadzący: ..................', { size: 24, align: AlignmentType.RIGHT, after: 1400 }),
+  P('Prowadzący: dr inż. Piotr Zdanowicz', { size: 24, align: AlignmentType.RIGHT, after: 1400 }),
   C('Warszawa, 2026', { size: 24, after: 0 }),
 ];
 
