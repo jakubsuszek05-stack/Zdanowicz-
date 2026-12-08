@@ -736,7 +736,7 @@ if (CALOSC) {
   BIB[1] = BIB[1].replace('(strona WWW i PDF;', '(strona WWW, PDF i film instruktażowy;');
 }
 const BIB_USED = (REMAP ? Object.entries(REMAP).sort((a, b) => a[1] - b[1]).map(([o]) => BIB[o - 1]) : BIB)
-  .map(b => (CALOSC ? b.replace(/ \(dostęp: 09\.10\.2026\)\.$/, '.') : b));
+  .map(b => (CALOSC ? b.replace(/ \(dostęp: [0-9.]+\)\.$/, '.') : b));
 const bib = [H1('Bibliografia'), ...BIB_USED.map((b, i) => new Paragraph({
   spacing: { after: CALOSC ? 60 : 100 }, indent: { left: 560, hanging: 560 },
   children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT, size: 20 }), new TextRun({ text: b, font: FONT, size: 20 })],
