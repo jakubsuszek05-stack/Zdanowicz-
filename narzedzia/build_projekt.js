@@ -741,7 +741,7 @@ const bib = [H1('Bibliografia'), ...BIB_USED.map((b, i) => new Paragraph({
   spacing: { after: CALOSC ? 60 : 100 }, indent: { left: 560, hanging: 560 },
   children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT, size: 20 }), new TextRun({ text: b, font: FONT, size: 20 })],
   tabStops: [{ type: TabStopType.LEFT, position: 560 }],
-})), ...(CALOSC ? [P('Data dostępu do wszystkich źródeł internetowych: 09.10.2026.', { size: 20, italics: true, before: 120 })] : [])];
+}))];
 
 // ---------- DOKUMENT ----------
 const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
