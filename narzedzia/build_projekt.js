@@ -32,14 +32,18 @@ const REMAP2 = { 1: 1, 2: 2, 7: 3, 8: 4, 9: 5, 10: 6, 26: 7, 13: 8, 14: 9, 5: 10
 // REMAP3 – kolejność pierwszego cytowania w części 3, wyznaczana w 1. przebiegu (plik JSON w 5. argumencie)
 const REMAP3 = (CZESC3 || CZESC4 || CALOSC) && process.argv[5] && fs.existsSync(process.argv[5]) ? JSON.parse(fs.readFileSync(process.argv[5])) : null;
 const REMAP = CZESC1 ? REMAP1 : CZESC2 ? REMAP2 : REMAP3;
-// zakres [a]–[b] rozwijany na pozycje, po przenumerowaniu sortowany i scalany w ciągłe zakresy
-const remapZakres = (a, b) => {
-  const n = []; for (let i = +a; i <= +(b || a); i++) n.push(REMAP[i] || i);
-  n.sort((x, y) => x - y);
-  const out = []; for (let i = 0; i < n.length; i++) { let j = i; while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++; out.push(j > i ? `[${n[i]}]–[${n[j]}]` : `[${n[i]}]`); i = j; }
-  return out.join(', ');
+// wersja końcowa: strony tej samej instrukcji Toyoty [1], [4]–[6] i poradnik + film AUTODOC [2], [3] łączone w jedną pozycję
+const MERGE = CALOSC ? { 3: 2, 4: 1, 5: 1, 6: 1 } : null;
+const scal = n => [...new Set(n)].sort((x, y) => x - y);
+const zakresy = n => { const out = []; for (let i = 0; i < n.length; i++) { let j = i; while (j + 1 < n.length && n[j + 1] === n[j] + 1) j++; if (j - i >= 2) out.push(`[${n[i]}]–[${n[j]}]`); else for (let k = i; k <= j; k++) out.push(`[${n[k]}]`); i = j; } return out.join(', '); };
+const remap = t => {
+  if (!REMAP && !MERGE) return String(t);
+  return String(t).replace(/\[\d+\](?:–\[\d+\])?(?:, \[\d+\](?:–\[\d+\])?)*/g, grupa => {
+    const n = [];
+    grupa.replace(/\[(\d+)\](?:–\[(\d+)\])?/g, (m, a, b) => { for (let i = +a; i <= +(b || a); i++) n.push(i); return m; });
+    return zakresy(scal(n.map(i => (MERGE && MERGE[i]) || i).map(i => (REMAP && REMAP[i]) || i)));
+  });
 };
-const remap = t => (REMAP ? String(t).replace(/\[(\d+)\](?:–\[(\d+)\])?/g, (m, a, b) => remapZakres(a, b)) : String(t));
 const spojniki = t => t.replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2\u00A0').replace(/(^|[\s(„])([aiouwzAIOUWZ]) /g, '$1$2\u00A0');
 function runs(text, o = {}) {
   return spojniki(remap(text)).split(/(\*\*[^*]+\*\*)/).filter(Boolean).map(p => new TextRun({
@@ -574,7 +578,7 @@ sheets.forEach((idxs, k) => {
   const rows = [sheetColHead(), ...idxs.map(i => stepRow(S[i], i, stepFig[i]))];
   const kids = [];
   kids.push(new Paragraph({ pageBreakBefore: true, spacing: { after: 0 }, children: k === 0
-    ? [new TextRun({ text: 'Tabela 9. Karta instrukcyjna operacji wymiany klocków hamulcowych, [1]–[6]', bold: true, font: FONT, size: 18 })] : [] }));
+    ? [new TextRun({ text: remap('Tabela 9. Karta instrukcyjna operacji wymiany klocków hamulcowych, [1]–[6]'), bold: true, font: FONT, size: 18 })] : [] }));
   kids.push(sheetHeader(k + 1));
   kids.push(new Table({ width: { size: PW, type: WidthType.DXA }, columnWidths: [KW[0], MID, KW[5]], rows }));
   kids.push(sheetFooter());
@@ -727,12 +731,17 @@ const BIB = [
   'AUTODOC: ATE 13.0460-5815.2 Klocki hamulcowe, https://www.autodoc.pl/ate/955966 (dostęp: 09.10.2026).',
   'Motointegrator: Toyota Corolla E12 – przepis na tanie i niezawodne auto (zdjęcia pojazdu), https://motointegrator.com/pl/pl/poradniki/zycie-kierowcy/toyota-corolla-e12-przepis-na-tanie-i-niezawodne-auto (dostęp: 18.10.2026).',
 ];
-const BIB_USED = REMAP ? Object.entries(REMAP).sort((a, b) => a[1] - b[1]).map(([o]) => BIB[o - 1]) : BIB;
+if (CALOSC) {
+  BIB[0] = 'Toyota Motor Corporation: Toyota Corolla (E120) 2002–2008 Repair Manual – Brake (Front brake – Overhaul; Brake pedal – Adjustment; Brake fluid) oraz Front axle hub – Replacement, https://www.tcorolla.net (strony: overhaul-1145, adjustment-1133, brake_fluid-1131, replacement-1121).';
+  BIB[1] = BIB[1].replace('(strona WWW i PDF;', '(strona WWW, PDF i film instruktażowy;');
+}
+const BIB_USED = (REMAP ? Object.entries(REMAP).sort((a, b) => a[1] - b[1]).map(([o]) => BIB[o - 1]) : BIB)
+  .map(b => (CALOSC ? b.replace(/ \(dostęp: 09\.10\.2026\)\.$/, '.') : b));
 const bib = [H1('Bibliografia'), ...BIB_USED.map((b, i) => new Paragraph({
-  spacing: { after: 100 }, indent: { left: 560, hanging: 560 },
+  spacing: { after: CALOSC ? 60 : 100 }, indent: { left: 560, hanging: 560 },
   children: [new TextRun({ text: `[${i + 1}]\t`, font: FONT, size: 20 }), new TextRun({ text: b, font: FONT, size: 20 })],
   tabStops: [{ type: TabStopType.LEFT, position: 560 }],
-}))];
+})), ...(CALOSC ? [P('Data dostępu do wszystkich źródeł internetowych: 09.10.2026.', { size: 20, italics: true, before: 120 })] : [])];
 
 // ---------- DOKUMENT ----------
 const footer = new Footer({ children: [new Paragraph({ alignment: AlignmentType.CENTER,
