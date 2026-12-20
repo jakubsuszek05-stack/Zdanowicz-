@@ -1,0 +1,177 @@
+===============================================================================
+                         DANE DO PROGRAMU OBIEG.EXE                            
+===============================================================================
+Nr. Nazwa zmiennej                              Zmienna   Wartosc    Jednostka 
+=======================================================>===========<===========
+------------------------------------------------------->-----------<-----------
+                       Parametry sterujace programem                           
+------------------------------------------------------->-----------<-----------
+ 1. Ilosc cykli pracy silnika                   OKRES =           4     -     
+ 2. Ilosc cykli pracy silnika bez spalania      OKRBS =           1     -     
+ 3. Krok obrotu walu korbowego                    DFI =       1.000     ø     
+ 4. Parzysta liczba przedzialow calkowania          M =        10000    -     
+------------------------------------------------------->-----------<-----------
+                      Parametry opisujace czynnik roboczy                      
+------------------------------------------------------->-----------<-----------
+ 5. Stala gazowa czynnika roboczego                 R =     287.000  J/(kg*K) 
+ 6. Wartosc opalowa paliwa                         WU =   42000.000   kJ/kg   
+------------------------------------------------------->-----------<-----------
+                       Parametry konstrukcyjne                                 
+------------------------------------------------------->-----------<-----------
+ 7. Liczba cylindrow                               IC =           4      -     
+ 8. Srednica cylindra                               D =        .093      m     
+ 9. Skok tloka                                      S =        .092      m    
+10. Stosunek promienia korby do dlugosci                                      
+    korbowodu                                  LAMBDA =        .250     -     
+11. Stopien sprezania                             EPS =      22.250     -      
+12. Sprawnosc mechaniczna                        ETAm =        .900     -     
+- Parametry opisujace uklad dolotowy i wylotowy-------->-----------<---------- 
+13. Srednica trzonka zaworow                    STZDW =        .008     m     
+14. Kat przylgni zaworowej                      DELTA =      45.000     ø     
+15. Srednica przylgni gniazda dolotowego                                       
+    (wewnetrzna)                                SPGDZ =        .033     m     
+16. Srednica przylgni gniazda dolotowego                                       
+    (zewnetrzna)                                SPGDW =        .040     m     
+17. Srednica przylgni zaworu dolotowego                                        
+    (wewnetrzna)                                SPZDZ =        .035     m     
+18. Srednica przylgni gniazda wylotowego                                       
+    (wewnetrzna)                                SPGWZ =        .0295    m    
+19. Srednica przylgni gniazda wylotowego                                       
+    (zewnetrzna)                                SPGWW =        .036     m     
+20. Srednica przylgni zaworu wylotowego                                        
+    (wewnetrzna)                                SPZWZ =        .031     m    
+------------------------------------------------------->-----------<-----------
+                      Parametry eksploatacyjne                                 
+------------------------------------------------------->-----------<-----------
+21. Kat otwarcia okna dolotowego                ALFDO =       6.000     ø      
+22. Kat zamkniecia okna dolotowego              ALFDZ =      44.000     ø     
+23. Kat otwarcia okna wlotowego                 ALFWO =      48.000     ø     
+24. Kat zamkniecia okna wlotowego               ALFWZ =       2.000     ø      
+25. Kat wyprzedzenia wtrysku                    TETAZ =      15.000     ø     
+26. Kat spalania dawki dawki paliwa               ZIF =      50.000     ø     
+27. Wykladnik spalania                              M =       2.400     -     
+28. Wzgledne cisnienie w ukladzie dolotowym        PD =        .850     -     
+29. Wzgledne cisnienie w ukladzie wylotowym        PW =       1.050     -     
+30. Cisnienie otoczenia                            PU =        .100    MPa    
+31. Temperatura czynnika roboczego w ukl dolotowym TD =     300.000     K     
+32. Cisnienie spalin w chwili poczatku otwarcia                                
+    okna wylotowego                                 P1 =       .500    MPa    
+33. Temperatura spalin w cylindrze w chwili otwarcia                            
+    okna wylotowego                               TC1 =    1650.000     K     
+34. Srednia temperatura scianek cylindra           TS =     687.000     K     
+35. Predkosc obrotowa walu korbowego              OBR =    2000.000   obr/min 
+36. Wspolczynnik nadmiaru powietrza             LAMBD =       1.100     -     
+37. Teoretyczne zapotrzebowanie na powietrze do                                
+    spalenia 1-go kg paliwa                        MT =      14.557   kg/kg   
+38. Dawka paliwa                                   DP =        .117  g/wtrysk 
+39. Wspolczynnik zawirowania                      ZAW =         1.5    -
+------------------------------------------------------->-----------<-----------
+TABLICE WSPOLCZYNNIKOW WYDATKU PRZEPLYWU PRZEZ ZAWOR DOLOTOWY (DOPLYW I WYPLYW)
+ W FUNKCJI RELATYWNEGO OTWARCIA ZAWORU :                                       
+------------------------------------------------------->-----------<-----------
+39. Ilosc punktow w tablicy                       N1 =          11     -     
+40. Staly krok dyskretyzacji                      DFD =    .1000000     -     
+   ----------     ----------                                                   
+      TALD1         TALW2                                                      
+                                                                               
+      .000           .000
+      .096           .096
+      .183           .183
+      .270           .270
+      .360           .360
+      .446           .446
+      .529           .529
+      .594           .594
+      .641           .641
+      .672           .672
+      .684           .684
+------------------------------------------------------->-----------<-----------
+ TABLICE WSPOLCZYNNIKOW WYDATKU PRZEPLYWU PRZEZ ZAWOR WYLOTOWY(WYPLYW I DOPLYW)
+  W FUNKCJI RELATYWNEGO OTWARCIA ZAWORU :                                      
+------------------------------------------------------->-----------<-----------
+41. Ilosc punktow w tablicy                       N2 =          11      -    
+42. Staly krok dyskretyzacji                      DFW =    .1000000      -    
+                                                                               
+      TALW1         TALD2                                                      
+    ---------     ----------                                                   
+      .000           .000
+      .084           .084
+      .169           .169
+      .254           .254
+      .336           .336
+      .416           .416
+      .491           .491
+      .554           .554
+      .601           .601
+      .627           .627
+      .640           .640
+------------------------------------------------------->-----------<-----------
+ TABLICA WZNIOSU ZAWORU DOLOTOWEGO                                             
+  W FUNKCJI PREDKOSCI OBROTOWEJ SILNIKA :                                      
+------------------------------------------------------->-----------<-----------
+43. Ilosc punktow w tablicy                       ND =          25       -   
+44. Staly krok dyskretyzacji                     DFZD =      9.583       -   
+45. Maksymalna wartosc wzniosu zaworow            HDM =      9.975      mm   
+                                                                               
+     TAHD      
+                                                                                                                                             
+      .000
+      .162
+      .646
+     1.450
+     2.568
+     3.991
+     5.539
+     6.875
+     7.980
+     8.848
+     9.473
+     9.849
+     9.975
+     9.849
+     9.473
+     8.848
+     7.980
+     6.875
+     5.539
+     3.991
+     2.568
+     1.450
+      .646
+      .162
+      .000
+------------------------------------------------------->-----------<-----------
+ TABLICA WZNIOSU ZAWORU WYLOTOWEGO                                             
+  W FUNKCJI PREDKOSCI OBROTOWEJ SILNIKA :                                      
+------------------------------------------------------->-----------<-----------
+46. Ilosc punktow w tablicy                       NW =          25      -    
+47. Staly krok dyskretyzacji                     DFZW =       9.583      -    
+48. Maksymalna wartosc wzniosu zaworow            HWM =       9.975     mm    
+                                                                               
+    TAHW      
+                                                                 
+      .000
+      .162
+      .646
+     1.450
+     2.568
+     3.991
+     5.539
+     6.875
+     7.980
+     8.848
+     9.473
+     9.849
+     9.975
+     9.849
+     9.473
+     8.848
+     7.980
+     6.875
+     5.539
+     3.991
+     2.568
+     1.450
+      .646
+      .162
+      .000
